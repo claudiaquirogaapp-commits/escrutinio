@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Escrutinio Córdoba · Carga de mesa</title>
+<meta name="description" content="Carga del resultado de mesa para fiscales">
+<meta name="theme-color" content="#0b2740">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="assets/img/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icono-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="assets/css/app.css">
+<script type="module" src="assets/js/fiscal.js"></script>
+</head>
+<body>
+<div class="tricolor"></div>
+<header class="top">
+  <a class="marca" href="./"><img class="ico" src="assets/img/icono.svg" alt=""><span><b>Escrutinio Córdoba</b><small id="eleccion">Carga de resultados de mesa</small></span></a>
+  <span class="sp"></span><span class="chip-demo" id="chipDemo" hidden>MODO DEMO</span>
+</header>
+
+<main>
+  <!-- ============ INICIO ============ -->
+  <section class="hero" id="inicio">
+    <div class="hero-in">
+      <div>
+        <span class="eyebrow">Fiscalización · Provincia de Córdoba</span>
+        <h1>Cargá el resultado de <span>tu mesa</span></h1>
+        <p>Copiá los números del acta de escrutinio firmada y sacale una foto. En dos minutos llega al tablero de control.</p>
+        <ul class="pasos-mini">
+          <li><b>1</b>Buscá tu escuela y mesa</li>
+          <li><b>2</b>Copiá los votos del acta</li>
+          <li><b>3</b>Sacá la foto y enviá</li>
+        </ul>
+        <div class="inicio-form" id="inicioForm">
+          <div id="borrador" hidden></div>
+          <div id="pinBox" hidden><label for="pin" style="color:#fff">PIN de carga <span class="hint" style="color:#a9c8e6">· te lo pasa tu coordinador</span></label><input id="pin" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="PIN"></div>
+          <div id="cerrada" class="cerrada" hidden><b>La carga está cerrada.</b> La administración todavía no habilitó la carga de resultados o ya la cerró.</div>
+          <div style="height:14px"></div>
+          <button class="btn full" id="comenzar" type="button" disabled>Cargando…</button>
+        </div>
+      </div>
+      <div class="hero-vis"><div class="sil" id="sil"></div><div id="urnaHero"></div></div>
+    </div>
+  </section>
+
+  <!-- ============ ASISTENTE ============ -->
+  <section class="wiz" id="wiz" hidden>
+    <nav class="stepper" id="stepper" aria-label="Pasos"></nav>
+    <form id="form" novalidate autocomplete="off">
+
+      <!-- Paso 1 -->
+      <div class="card paso" data-paso="1" hidden>
+        <div class="paso-t"><span class="n">1</span><h2>Escuela y mesa</h2></div>
+        <p class="sub">Buscá la escuela donde fiscalizás y poné el número de mesa.</p>
+        <label for="q">Escuela</label>
+        <div id="buscador">
+          <div class="buscar"><svg class="lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="q" placeholder="Nombre, calle o localidad" role="combobox" aria-expanded="false" aria-controls="opts" aria-autocomplete="list"></div>
+          <ul class="opts" id="opts" role="listbox"></ul>
+          <p class="src" id="src">Cargando escuelas de Córdoba…</p>
+        </div>
+        <div id="elegida" hidden></div>
+        <button type="button" class="lnk" id="btnManual">No encuentro mi escuela</button>
+        <div id="manual" hidden>
+          <div class="msg i">Cargá el establecimiento a mano. El administrador lo va a revisar.</div>
+          <label for="mNombre">Nombre del establecimiento</label><input id="mNombre" maxlength="150" placeholder="Ej: Club Atlético Belgrano">
+          <div class="g2"><div><label for="mLoc">Localidad</label><input id="mLoc" maxlength="100" placeholder="Ej: Villa Allende"></div>
+            <div><label for="mSec">Sección (departamento)</label><select id="mSec"><option value="">Elegí…</option></select></div></div>
+          <label for="mDir">Dirección <span class="hint">(opcional)</span></label><input id="mDir" maxlength="200" placeholder="Calle y número">
+        </div>
+        <label for="mesa">Número de mesa <span class="hint">· solo números, sin puntos ni letras</span></label>
+        <div class="mesa-box"><span>MESA</span><input id="mesa" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="1500" autocomplete="off" enterkeyhint="next"></div>
+        <div class="mesa-ok" id="mesaOk"></div>
+        <div id="mesaMsg"></div>
+        <div class="g2">
+          <div><label for="fiscal">Tu nombre y apellido</label><input id="fiscal" maxlength="100" placeholder="Nombre y apellido" autocomplete="name"></div>
+          <div><label for="tel">Tu celular <span class="hint">(opcional)</span></label><input id="tel" type="tel" inputmode="tel" maxlength="30" placeholder="351 555 5555" autocomplete="tel"></div>
+        </div>
+      </div>
+
+      <!-- Paso 2 -->
+      <div class="card paso" data-paso="2" hidden>
+        <div class="paso-t"><span class="n">2</span><h2>Control de la mesa</h2></div>
+        <p class="sub">Los datos de la parte superior del acta.</p>
+        <div class="fila"><span><span>Electores habilitados<small>Total del padrón de la mesa</small></span></span><input class="num" id="electores" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0"></div>
+        <div class="fila"><span><span>Votaron según padrón<small>Cantidad de firmas en el padrón</small></span></span><input class="num" id="votantes" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0"></div>
+        <div class="fila"><span><span>Sobres en la urna<small>Contados al abrir la urna</small></span></span><input class="num" id="sobres" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0"></div>
+        <div class="calc"><span>Diferencia sobres − votantes</span><b id="dif">0</b></div>
+        <div id="ctlMsg"></div>
+      </div>
+
+      <!-- Paso 3 -->
+      <div class="card paso" data-paso="3" hidden>
+        <div class="paso-t"><span class="n">3</span><h2>Votos</h2></div>
+        <p class="sub">Copiá los votos de cada agrupación tal como figuran en el acta.</p>
+        <div class="subt">Agrupaciones</div>
+        <div id="listas"></div>
+        <div class="subt">Otros votos</div>
+        <div class="fila"><span><span>Votos en blanco</span></span><input class="num" id="blanco" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0"></div>
+        <div class="fila"><span><span>Votos nulos</span></span><input class="num" id="nulos" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0"></div>
+        <div class="fila"><span><span>Votos recurridos</span></span><input class="num" id="recurridos" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0"></div>
+        <div class="fila"><span><span>Identidad impugnada</span></span><input class="num" id="impugnados" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0"></div>
+        <div class="fila"><span><span>Comando electoral</span></span><input class="num" id="comando" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0"></div>
+        <div class="calc"><span>Total de votos</span><b id="total">0</b></div>
+        <div id="totMsg"></div>
+      </div>
+
+      <!-- Paso 4 -->
+      <div class="card paso" data-paso="4" hidden>
+        <div class="paso-t"><span class="n">4</span><h2>Foto del acta</h2></div>
+        <p class="sub">Apoyá el acta sobre una superficie plana, con buena luz, que se lean los números y las firmas.</p>
+        <label class="drop" id="drop">
+          <input type="file" id="foto" accept="image/*" capture="environment">
+          <span class="cam"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg></span>
+          <b>Sacar foto del acta</b><span class="hint">o elegir una de la galería</span>
+        </label>
+        <div id="fotoProc" class="procesando" hidden><span class="spin"></span>Optimizando la foto…</div>
+        <div id="fotoPrev" hidden></div>
+        <label for="obs">Observaciones <span class="hint">(opcional)</span></label>
+        <textarea id="obs" maxlength="1000" placeholder="Algo que el administrador tenga que saber"></textarea>
+      </div>
+
+      <!-- Paso 5 -->
+      <div class="card paso" data-paso="5" hidden>
+        <div class="paso-t"><span class="n">5</span><h2>Revisá y enviá</h2></div>
+        <p class="sub">Controlá que todo coincida con el acta antes de enviar.</p>
+        <div class="resumen" id="resumen"></div>
+        <div id="envMsg"></div>
+      </div>
+    </form>
+  </section>
+
+  <!-- ============ ÉXITO ============ -->
+  <section class="exito" id="exito" hidden></section>
+</main>
+
+<nav class="nav-wiz" id="navWiz" hidden><div class="in">
+  <button class="btn ghost" id="atras" type="button">Atrás</button>
+  <button class="btn" id="sig" type="button">Siguiente</button>
+</div></nav>
+
+<div class="overlay" id="envio" hidden><div class="envio" role="dialog" aria-modal="true" aria-labelledby="envT">
+  <h2 id="envT">Enviando resultado</h2>
+  <div class="etapa" id="e1"><i></i>Subiendo la foto del acta</div>
+  <div class="etapa" id="e2"><i></i>Guardando el resultado</div>
+  <div class="etapa" id="e3"><i></i>Confirmando</div>
+</div></div>
+</body>
+</html>

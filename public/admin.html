@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Escrutinio Córdoba · Tablero de control</title>
+<meta name="theme-color" content="#0b2740">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="assets/img/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icono-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="assets/css/app.css">
+<script type="module" src="assets/js/admin.js"></script>
+</head>
+<body>
+<div class="tricolor"></div>
+<header class="top">
+  <a class="marca" href="admin.html"><img class="ico" src="assets/img/icono.svg" alt=""><span><b>Escrutinio Córdoba</b><small id="eleccion">Tablero de control</small></span></a>
+  <span class="sp"></span><span class="chip-demo" id="chipDemo" hidden>MODO DEMO</span>
+  <a class="lnk-top" href="./" target="_blank" rel="noopener">Página de fiscales ↗</a>
+  <button class="btn ghost sm" id="salir" type="button" hidden>Salir</button>
+</header>
+
+<!-- ============ LOGIN ============ -->
+<section class="login-wrap" id="login" hidden>
+  <div class="login-arte">
+    <div class="sil" id="silLogin"></div>
+    <h2>Tablero de control</h2>
+    <p>Resultados en vivo de las mesas fiscalizadas en la provincia de Córdoba. Cada administrador ve las secciones que tiene asignadas.</p>
+  </div>
+  <div class="login-form">
+    <form class="card" id="loginForm">
+      <h2 style="font-size:26px">Ingresar</h2>
+      <p class="hint" style="margin:4px 0 0">Acceso exclusivo para administradores.</p>
+      <label for="usuario">Usuario</label><input id="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Tu usuario">
+      <label for="clave">Contraseña</label><input id="clave" type="password" autocomplete="current-password" placeholder="Tu contraseña">
+      <div id="loginMsg"></div>
+      <div style="height:16px"></div>
+      <button class="btn navy full" type="submit" id="btnLogin">Ingresar</button>
+      <div id="demoUsuarios" hidden></div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ TABLERO ============ -->
+<main class="dash" id="dash" hidden>
+  <div class="dash-h">
+    <div>
+      <h1>Tablero de control</h1>
+      <div class="quien" id="quien"></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <span class="vivo" id="vivo"><i></i><span id="vivoTxt">En vivo</span></span>
+      <button class="btn ghost sm" id="actualizar" type="button">Actualizar</button>
+      <button class="btn sm" id="exportar" type="button">Descargar Excel (CSV)</button>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button class="on" data-tab="resumen" type="button">Resumen</button>
+    <button data-tab="mesas" type="button">Mesas <span class="tag" id="tabN">0</span></button>
+    <button data-tab="admins" type="button" hidden>Administradores</button>
+    <button data-tab="config" type="button" hidden>Configuración</button>
+  </nav>
+
+  <!-- Resumen -->
+  <section data-panel="resumen">
+    <div class="kpis" id="kpis"></div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-h"><h2>Resultados acumulados</h2>
+          <select id="base" style="width:auto;min-height:38px;padding:4px 10px;font-size:13px" aria-label="Base del porcentaje"><option value="pos">% sobre votos positivos</option><option value="val">% sobre positivos + blanco</option></select></div>
+        <div class="barras" id="barras"></div>
+        <p class="hint" id="barrasNota" style="margin:10px 0 0"></p>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2 id="mapaT">Mesas por sección</h2><span class="hint">Tocá una sección para ver sus mesas</span></div>
+        <div class="mapa"><div><div id="mapa"></div><div class="leyenda">menos<i></i>más</div></div><div class="lista-sec" id="listaSec"></div></div>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="card"><div class="card-h"><h2>Últimas cargas</h2><span class="hint" id="ultAct"></span></div><ul class="feed" id="feed"></ul></div>
+      <div class="card"><div class="card-h"><h2>Para revisar</h2><span class="hint">Mesas con diferencias o cargadas a mano</span></div><ul class="feed" id="revisar"></ul></div>
+    </div>
+  </section>
+
+  <!-- Mesas -->
+  <section data-panel="mesas" hidden>
+    <div class="tools">
+      <input id="fq" placeholder="Buscar mesa, escuela, localidad o fiscal" type="search">
+      <select id="fsec"><option value="">Todas mis secciones</option></select>
+      <select id="fest">
+        <option value="">Todas</option><option value="alerta">Con alertas</option><option value="sinver">Sin verificar</option>
+        <option value="ver">Verificadas</option><option value="corr">Corregidas</option><option value="manual">Escuela cargada a mano</option>
+      </select>
+    </div>
+    <div class="tabla"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+    <div class="mas" id="mas" hidden><button class="btn ghost sm" type="button" id="verMas">Mostrar más mesas</button></div>
+  </section>
+
+  <!-- Administradores -->
+  <section data-panel="admins" hidden>
+    <div class="card">
+      <div class="card-h"><h2>Administradores</h2><button class="btn sm" id="nuevoAdm" type="button">+ Nuevo administrador</button></div>
+      <p class="hint" style="margin-top:-6px">Cada administrador entra con su usuario y contraseña y ve solo las secciones que le asignes. La administración general ve toda la provincia.</p>
+      <div class="adm-l" id="admL"><div class="cargando"><span class="spin"></span>Cargando…</div></div>
+    </div>
+  </section>
+
+  <!-- Configuración -->
+  <section data-panel="config" hidden>
+    <div class="grid3">
+      <form class="card" id="cfgForm">
+        <h2>Carga de resultados</h2>
+        <label for="cNombre">Nombre de la elección</label><input id="cNombre" maxlength="80">
+        <label class="switch"><input type="checkbox" id="cAbierta"> Carga abierta para los fiscales</label>
+        <p class="hint" style="margin-top:-6px">Si la cerrás, la página de fiscales muestra un aviso y no deja enviar.</p>
+        <label for="cPin">PIN de carga <span class="hint">· opcional, vacío = sin PIN</span></label><input id="cPin" maxlength="12" inputmode="numeric" placeholder="Ej: 2027">
+        <p class="hint">Si ponés un PIN, los fiscales lo necesitan para enviar. Sirve para que nadie ajeno cargue datos si el link circula.</p>
+        <div style="height:10px"></div><button class="btn" type="submit">Guardar cambios</button>
+      </form>
+      <div class="card">
+        <div class="card-h"><h2>Agrupaciones</h2><button class="btn ghost sm" id="nuevaAgr" type="button">+ Agregar</button></div>
+        <p class="hint" style="margin-top:-6px">Orden, número de lista, nombre y color. Las inactivas no aparecen para los fiscales.</p>
+        <div id="agrL"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h2>Estado del sistema</h2>
+      <div class="dl" id="estado" style="margin-top:12px"></div>
+    </div>
+  </section>
+</main>
+<p class="pie" id="pie"></p>
+</body>
+</html>
