@@ -187,7 +187,7 @@ function estadoTags(r) {
 }
 function pintarTabla() {
   const f = filtradas(), agr = agrCargo();
-  $("#tbody").innerHTML = f.slice(0, limite).map((r) => { const d = cv(r); return `<tr class="${alertas(r).length ? "alerta" : ""}" data-mesa="${r.mesa}"><td><b>${r.mesa}</b></td><td class="l esc">${esc(r.escuela_nombre)}<small>${esc(r.escuela_localidad || "")}</small></td><td class="l">${esc(r.seccion)}</td>${agr.map((a) => `<td>${fmt(d.votos?.[a.id])}</td>`).join("")}<td>${fmt(d.blanco)}</td><td>${fmt(d.nulos)}</td><td><b>${fmt(d.total)}</b></td><td>${fmt(r.sobres)}</td><td class="l">${estadoTags(r)}</td><td>${hora(r.actualizado_en)}</td></tr>`; }).join("")
+  $("#tbody").innerHTML = f.slice(0, limite).map((r) => { const d = cv(r); return `<tr class="${alertas(r).length ? "alerta" : ""}" data-mesa="${r.mesa}"><td class="c-mesa"><b>${r.mesa}</b></td><td class="l esc c-esc">${esc(r.escuela_nombre)}<small>${esc(r.escuela_localidad || "")}<span class="m-sec"> · ${esc(r.seccion)}</span></small></td><td class="l c-sec">${esc(r.seccion)}</td>${agr.map((a) => `<td class="c-v" data-l="${esc(/^\d+$/.test(String(a.numero || "").trim()) ? "Lista " + a.numero : (a.numero || a.nombre))}"><i class="sw" style="background:${esc(a.color)}"></i>${fmt(d.votos?.[a.id])}</td>`).join("")}<td class="c-v" data-l="Blanco">${fmt(d.blanco)}</td><td class="c-v" data-l="Nulos">${fmt(d.nulos)}</td><td class="c-v" data-l="Total"><b>${fmt(d.total)}</b></td><td class="c-v" data-l="Sobres">${fmt(r.sobres)}</td><td class="l c-est">${estadoTags(r)}</td><td class="c-hora">${hora(r.actualizado_en)}</td></tr>`; }).join("")
     || `<tr><td colspan="${agr.length + 9}" class="vacio">No hay mesas con estos filtros.</td></tr>`;
   $("#mas").hidden = f.length <= limite;
 }
