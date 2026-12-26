@@ -57,11 +57,16 @@
       <button class="btn sm" id="exportar" type="button">Descargar Excel (CSV)</button>
     </div>
   </div>
+  <div class="sel-el" id="selBar">
+    <label for="selEl">Elección</label><select id="selEl"></select>
+    <span id="selCargoBox"><label for="selCargo">Categoría</label> <select id="selCargo"></select></span>
+    <span class="tag" id="selEstado"></span>
+  </div>
   <nav class="tabs" id="tabs">
     <button class="on" data-tab="resumen" type="button">Resumen</button>
     <button data-tab="mesas" type="button">Mesas <span class="tag" id="tabN">0</span></button>
     <button data-tab="admins" type="button" hidden>Administradores</button>
-    <button data-tab="config" type="button" hidden>Configuración</button>
+    <button data-tab="config" type="button" hidden>Elecciones</button>
   </nav>
 
   <!-- Resumen -->
@@ -108,22 +113,34 @@
     </div>
   </section>
 
-  <!-- Configuración -->
+  <!-- Elecciones (configuración) -->
   <section data-panel="config" hidden>
-    <div class="grid3">
-      <form class="card" id="cfgForm">
-        <h2>Carga de resultados</h2>
-        <label for="cNombre">Nombre de la elección</label><input id="cNombre" maxlength="80">
-        <label class="switch"><input type="checkbox" id="cAbierta"> Carga abierta para los fiscales</label>
-        <p class="hint" style="margin-top:-6px">Si la cerrás, la página de fiscales muestra un aviso y no deja enviar.</p>
-        <label for="cPin">PIN de carga <span class="hint">· opcional, vacío = sin PIN</span></label><input id="cPin" maxlength="12" inputmode="numeric" placeholder="Ej: 2027">
-        <p class="hint">Si ponés un PIN, los fiscales lo necesitan para enviar. Sirve para que nadie ajeno cargue datos si el link circula.</p>
-        <div style="height:10px"></div><button class="btn" type="submit">Guardar cambios</button>
-      </form>
+    <div class="grid3" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)">
       <div class="card">
-        <div class="card-h"><h2>Agrupaciones</h2><button class="btn ghost sm" id="nuevaAgr" type="button">+ Agregar</button></div>
-        <p class="hint" style="margin-top:-6px">Orden, número de lista, nombre y color. Las inactivas no aparecen para los fiscales.</p>
-        <div id="agrL"></div>
+        <div class="card-h"><h2>Elecciones</h2><button class="btn sm" id="nuevaEl" type="button">+ Nueva</button></div>
+        <p class="hint" style="margin-top:-6px">Cada elección tiene sus categorías, sus agrupaciones, su PIN y su carga abierta o cerrada. Los fiscales solo ven las que tienen la carga abierta.</p>
+        <div class="elec-l" id="elecL"></div>
+      </div>
+      <div style="display:grid;gap:16px">
+        <form class="card" id="elForm">
+          <h2 id="elFormT">Datos de la elección</h2>
+          <div class="g2"><div><label for="eNombre">Nombre</label><input id="eNombre" maxlength="80" placeholder="Ej: Generales 2027"></div>
+            <div><label for="eFecha">Fecha</label><input id="eFecha" type="date"></div></div>
+          <label class="switch"><input type="checkbox" id="eAbierta"> Carga abierta para los fiscales</label>
+          <label for="ePin">PIN de carga <span class="hint">· opcional, vacío = sin PIN</span></label><input id="ePin" maxlength="12" inputmode="numeric" placeholder="Ej: 2027">
+          <label class="switch"><input type="checkbox" id="eArch"> Archivada (deja de aparecer en el selector)</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn" type="submit">Guardar elección</button><button class="btn ghost" type="button" id="borrarEl" style="color:var(--err)">Borrar</button></div>
+        </form>
+        <div class="card">
+          <div class="card-h"><h2>Categorías (cargos)</h2><button class="btn ghost sm" id="nuevoCargo" type="button">+ Agregar</button></div>
+          <p class="hint" style="margin-top:-6px">Ej: Diputados, Senadores, Intendente. Si hay más de una, el fiscal carga los votos de cada una en la misma visita.</p>
+          <div id="cargoL"></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2>Agrupaciones</h2><button class="btn ghost sm" id="nuevaAgr" type="button">+ Agregar</button></div>
+          <p class="hint" style="margin-top:-6px">Orden, número de lista, nombre y color. Si una agrupación no compite en todas las categorías, marcá solo las suyas.</p>
+          <div id="agrL"></div>
+        </div>
       </div>
     </div>
     <div class="card" style="margin-top:16px">

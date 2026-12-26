@@ -44,6 +44,7 @@
           <li><b>3</b>Sacá la foto y enviá</li>
         </ul>
         <div class="inicio-form" id="inicioForm">
+          <div id="elegirEl" hidden></div>
           <div id="borrador" hidden></div>
           <div id="pinBox" hidden><label for="pin" style="color:#fff">PIN de carga <span class="hint" style="color:#a9c8e6">· te lo pasa tu coordinador</span></label><input id="pin" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="PIN"></div>
           <div id="cerrada" class="cerrada" hidden><b>La carga está cerrada.</b> La administración todavía no habilitó la carga de resultados o ya la cerró.</div>
@@ -104,17 +105,9 @@
       <!-- Paso 3 -->
       <div class="card paso" data-paso="3" hidden>
         <div class="paso-t"><span class="n">3</span><h2>Votos</h2></div>
-        <p class="sub">Copiá los votos de cada agrupación tal como figuran en el acta.</p>
-        <div class="subt">Agrupaciones</div>
-        <div id="listas"></div>
-        <div class="subt">Otros votos</div>
-        <div class="fila"><span><span>Votos en blanco</span></span><input class="num" id="blanco" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0"></div>
-        <div class="fila"><span><span>Votos nulos</span></span><input class="num" id="nulos" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0"></div>
-        <div class="fila"><span><span>Votos recurridos</span></span><input class="num" id="recurridos" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0"></div>
-        <div class="fila"><span><span>Identidad impugnada</span></span><input class="num" id="impugnados" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0"></div>
-        <div class="fila"><span><span>Comando electoral</span></span><input class="num" id="comando" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0"></div>
-        <div class="calc"><span>Total de votos</span><b id="total">0</b></div>
-        <div id="totMsg"></div>
+        <p class="sub" id="votosSub">Copiá los votos de cada agrupación tal como figuran en el acta.</p>
+        <div class="cargo-tabs" id="cargoTabs" role="tablist"></div>
+        <div id="cargoBox"></div>
       </div>
 
       <!-- Paso 4 -->
